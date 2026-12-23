@@ -2,7 +2,7 @@
   "name": "@browz/mcp",
   "version": "0.1.4",
   "mcpName": "com.gobrowz/browz",
-  "description": "MCP server for Browz, a desktop anti-detect browser: many saved profiles, each with its own proxy, cookies and sign-ins, and keys that limit each AI agent to chosen profiles. Runs the browz-mcp binary bundled with the Browz app (stdio or local Streamable HTTP).",
+  "description": "MCP server for Browz, the most secure anti-detect browser for you and your AI agents: many saved profiles, each with its own proxy, cookies and sign-ins, and keys that limit each AI agent to chosen profiles. Runs the browz-mcp binary bundled with the Browz app (stdio or local Streamable HTTP).",
   "keywords": [
     "browz",
     "mcp",
