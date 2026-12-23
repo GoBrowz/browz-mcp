@@ -1,9 +1,13 @@
 # Browz MCP launcher
 
-`@browz/mcp` connects an AI agent to [Browz](https://gobrowz.com/?ref=gh-browz-mcp), a browser that gives each
-agent its own saved profile, with separate cookies, storage, fingerprint and proxy. It finds the MCP server
-inside the Browz app on your computer and starts it, so your agent can open pages, read them, click, type and
-take screenshots.
+**Browz is a desktop browser with a built-in MCP server: many saved profiles, each with its own proxy, cookies and
+sign-ins, and keys that limit each agent to the profiles and sites you choose.**
+
+Your agent picks a profile, goes out through that profile's proxy, and is still signed in for as long as the site keeps the
+session. Browz runs on your own Mac or Windows PC (Linux: see the known problem [below](#install)), and any MCP client can
+use it; setup for Claude Code, Claude Desktop, Cursor and Codex is below. `@browz/mcp` finds the MCP server inside the
+[Browz](https://gobrowz.com/?ref=gh-browz-mcp) app and starts it. It has 39 tools: open pages, read them, click, type,
+take screenshots and manage profiles.
 
 **What this repository is:** the launcher, the same code as version 0.1.4 of the npm package
 [`@browz/mcp`](https://www.npmjs.com/package/@browz/mcp), apart from comments and the licence field. We make
@@ -77,6 +81,45 @@ npx -y @modelcontextprotocol/inspector --cli npx -y @browz/mcp \
   --method tools/call --tool-name browz_session_close --tool-arg sessionId=<sessionId>
 ```
 
+## Common questions
+
+### How do I give each browser profile a different proxy over MCP?
+
+Add your proxies once in the Browz app (Proxies, + Add); you bring them from any provider. Then ask your agent, using the
+names you gave them:
+
+> Using Browz, create two profiles: client-a on the proxy client-a-proxy, and client-b on client-b-proxy. Start both,
+> open https://api.ipify.org in each, tell me the address each page shows, then end both sessions and keep the profiles.
+
+The agent reads the list with `browz_proxy_list`, which never returns a password, and passes the chosen `proxyId` to
+`browz_profile_create`. One MCP server drives all the profiles, and each keeps its proxy, cookies and sign-ins for the next
+run. If a profile's proxy is down, Browz refuses to start that profile instead of using your own connection.
+
+To check without an agent, list the proxies you can assign:
+
+```sh
+npx -y @modelcontextprotocol/inspector --cli npx -y @browz/mcp \
+  --method tools/call --tool-name browz_proxy_list
+```
+
+### Which anti-detect browser has an MCP server?
+
+Browz does. The server is part of the app, on every plan, the free one included. To see its 39 tools:
+
+```sh
+npx -y @modelcontextprotocol/inspector --cli npx -y @browz/mcp --method tools/list
+```
+
+### Can I limit an agent to one profile and a few sites?
+
+Yes, with a key: see [Limit what an agent can do](#limit-what-an-agent-can-do).
+
+### What do separate profiles not hide?
+
+By default, profiles on one computer report that computer's real processor, memory, screen and graphics. Each profile has its
+own stable canvas text rendering, but it is not a different device. Without a proxy, all profiles share your IP address. Your
+behaviour and account details can also connect accounts. Use separate accounts only where a site allows them.
+
 ## What needs the Browz app open
 
 | | Tools | Browz app | Account |
@@ -98,6 +141,14 @@ The MCP server is on every plan. [Plans](https://gobrowz.com/pricing?ref=gh-brow
 By default the server acts as you, with all your profiles. To limit an agent, make it a key in the Browz app
 (Automate, Agent keys). A key sets which profiles and sites the agent may use, what it may do there, and how many
 calls it can make a minute and a day. You can revoke it at any time, and every call is logged on your computer.
+
+You can also make one with a command. On a Mac, with Browz open:
+
+```sh
+umask 077
+npx -y @browz/mcp agent-token create --data ~/.browz --name client-a-agent \
+  --profiles <profile id> --sites example.com --days 7 > ~/.browz-agent.key
+```
 
 Save the key in a file only you can read, and name that file in the server's environment:
 
