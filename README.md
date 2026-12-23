@@ -5,7 +5,7 @@ sign-ins, and keys that limit each agent to chosen profiles.**
 
 Your agent picks a profile, goes out through that profile's proxy, and is still signed in for as long as the site keeps the
 session. Browz runs on your own Mac or Windows PC (Linux: see the known problem [below](#install)), and any MCP client can
-use it; setup for Claude Code, Claude Desktop, Cursor and Codex is below. `@browz/mcp` finds the MCP server inside the
+use it; setup for Claude Code, Claude Desktop, Cursor, Codex and Cline is below. `@browz/mcp` finds the MCP server inside the
 [Browz](https://gobrowz.com/?ref=gh-browz-mcp) app and starts it. It has 39 tools: open pages, read them, click, type,
 take screenshots and manage profiles.
 
@@ -44,6 +44,16 @@ npx -y @browz/mcp setup cursor --write
 ```sh
 codex mcp add browz -- npx -y @browz/mcp
 ```
+
+**Cline**: run this in a terminal. It adds Browz to `~/.cline/data/settings/cline_mcp_settings.json`, the file that the
+command line and the VS Code extension both read.
+
+```sh
+cline mcp add browz --yes -- npx -y @browz/mcp
+```
+
+With the extension only, you have no `cline` command: put the entry below in that file. Cline can also do the setup for
+you: [`llms-install.md`](llms-install.md) has the steps for an AI agent.
 
 **Any other MCP client**
 
