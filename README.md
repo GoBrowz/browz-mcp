@@ -9,6 +9,12 @@ use it; setup for Claude Code, Claude Desktop, Cursor, Codex and Cline is below.
 [Browz](https://gobrowz.com/?ref=gh-browz-mcp) app and starts it. It has 39 tools: open pages, read them, click, type,
 take screenshots and manage profiles.
 
+[![Two Claude Code agents work at the same time in Browz, each in its own profile with its own proxy and sign-in. Each packs its own account's four orders in a local demo shop. The shop's log shows 22 requests, none mixed. When amber's agent tries birch's profile, Browz refuses.](https://raw.githubusercontent.com/GoBrowz/browz-agent-recipes/media/two-agents.gif)](https://github.com/GoBrowz/browz-agent-recipes/releases/tag/videos-2026-12)
+
+*Two Claude Code agents at once, 33 seconds: [play the video](https://github.com/GoBrowz/browz-agent-recipes/releases/tag/videos-2026-12) · [transcript](https://github.com/GoBrowz/browz-agent-recipes/tree/media#readme) ·
+[run it yourself](https://github.com/GoBrowz/browz-agent-recipes/tree/main/two-accounts-side-by-side). A real run with start-up and waiting time cut, on a
+local demo shop with test proxies. The agents had short project notes, and we asked amber's agent to try the other profile, to show the refusal.*
+
 **What this repository is:** the launcher, the same code as version 0.1.4 of the npm package
 [`@browz/mcp`](https://www.npmjs.com/package/@browz/mcp), apart from comments and the licence field. We make
 Browz. The Browz app and the MCP server inside it are not open source and are not here.
