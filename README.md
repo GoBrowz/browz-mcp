@@ -152,8 +152,10 @@ You can also make one with a command. On a Mac, with Browz open:
 ```sh
 umask 077
 npx -y @browz/mcp agent-token create --data ~/.browz --name client-a-agent \
-  --profiles <profile id> --sites example.com --days 7 > ~/.browz-agent.key
+  --profiles PROFILE_ID --sites example.com --days 7 > ~/.browz-agent.key
 ```
+
+Replace `PROFILE_ID` with an id from `browz_profile_list`, or ask your agent for it. Leave out `--sites` for no site list.
 
 Save the key in a file only you can read, and name that file in the server's environment:
 
