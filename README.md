@@ -1,7 +1,7 @@
 # Browz MCP launcher
 
 **Browz is a desktop browser with a built-in MCP server: many saved profiles, each with its own proxy, cookies and
-sign-ins, and keys that limit each agent to the profiles and sites you choose.**
+sign-ins, and keys that limit each agent to chosen profiles.**
 
 Your agent picks a profile, goes out through that profile's proxy, and is still signed in for as long as the site keeps the
 session. Browz runs on your own Mac or Windows PC (Linux: see the known problem [below](#install)), and any MCP client can
@@ -110,7 +110,7 @@ Browz does. The server is part of the app, on every plan, the free one included.
 npx -y @modelcontextprotocol/inspector --cli npx -y @browz/mcp --method tools/list
 ```
 
-### Can I limit an agent to one profile and a few sites?
+### Can I limit an agent to one profile?
 
 Yes, with a key: see [Limit what an agent can do](#limit-what-an-agent-can-do).
 
@@ -140,8 +140,12 @@ The MCP server is on every plan. [Plans](https://gobrowz.com/pricing?ref=gh-brow
 ## Limit what an agent can do
 
 By default the server acts as you, with all your profiles. To limit an agent, make it a key in the Browz app
-(Automate, Agent keys). A key sets which profiles and sites the agent may use, what it may do there, and how many
-calls it can make a minute and a day. You can revoke it at any time, and every call is logged on your computer.
+(Automate, Agent keys). A key sets which profiles the agent may use, what it may do in them, and how many calls it can make a
+minute and a day. You can revoke it at any time, and every call is logged on your computer.
+
+A key can also hold a list of sites. Browz then refuses to open any other address the agent asks for. The list does not stop a
+clicked link or a redirect from loading another site; when that happens, Browz hides the page from the agent until it goes back to an
+allowed one. So do not rely on the list to keep a request from ever reaching another site.
 
 You can also make one with a command. On a Mac, with Browz open:
 
