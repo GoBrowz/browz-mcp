@@ -1,0 +1,141 @@
+# Browz MCP launcher
+
+`@browz/mcp` connects an AI agent to [Browz](https://gobrowz.com/?ref=gh-browz-mcp), a browser that gives each
+agent its own saved profile, with separate cookies, storage, fingerprint and proxy. It finds the MCP server
+inside the Browz app on your computer and starts it, so your agent can open pages, read them, click, type and
+take screenshots.
+
+**What this repository is:** the launcher, the same code as version 0.1.4 of the npm package
+[`@browz/mcp`](https://www.npmjs.com/package/@browz/mcp), apart from comments and the licence field. We make
+Browz. The Browz app and the MCP server inside it are not open source and are not here.
+
+## Install
+
+You need Node.js 18 or later and the Browz app.
+
+1. [Download Browz](https://gobrowz.com/download?ref=gh-browz-mcp) and open it. You can leave it on its first
+   screen: local use needs no account and no token.
+2. Add the server to your client.
+
+**Claude Code**
+
+```sh
+claude mcp add --scope user --transport stdio browz -- npx -y @browz/mcp
+```
+
+**Claude Desktop**: run this and restart Claude.
+
+```sh
+npx -y @browz/mcp setup claude-desktop --write
+```
+
+**Cursor**: run this and restart Cursor. It keeps your other servers and backs up the old file.
+
+```sh
+npx -y @browz/mcp setup cursor --write
+```
+
+**Codex**
+
+```sh
+codex mcp add browz -- npx -y @browz/mcp
+```
+
+**Any other MCP client**
+
+```json
+{ "mcpServers": { "browz": { "command": "npx", "args": ["-y", "@browz/mcp"] } } }
+```
+
+**On Linux**, the app is one AppImage file, so copy the server out of it first, and again after an update:
+
+```sh
+./Browz-*.AppImage --appimage-extract usr/lib/Browz/browz-mcp
+install -D squashfs-root/usr/lib/Browz/browz-mcp ~/.local/lib/browz/browz-mcp
+```
+
+Known problem: on Ubuntu 23.10 or later, the Browz app may open but not start its agent, and then the tools
+cannot run. A fix is in progress.
+
+## Your first tool call
+
+Ask your agent:
+
+> Using Browz, open https://example.com in a session of its own, tell me the page title, then close the session.
+
+It should answer "Example Domain". To call the server without an agent, use the MCP Inspector:
+
+```sh
+npx -y @modelcontextprotocol/inspector --cli npx -y @browz/mcp \
+  --method tools/call --tool-name browz_session_open --tool-arg task=hello
+```
+
+A browser opens, and the reply holds a `sessionId`. Close it with:
+
+```sh
+npx -y @modelcontextprotocol/inspector --cli npx -y @browz/mcp \
+  --method tools/call --tool-name browz_session_close --tool-arg sessionId=<sessionId>
+```
+
+## What needs the Browz app open
+
+| | Tools | Browz app | Account |
+|---|---|---|---|
+| This launcher, app open | 39 | open on this computer | not needed |
+| This launcher, app not installed | the same 39 are listed; each call says how to install Browz | - | not needed |
+| Hosted server, `https://mcp.gobrowz.com/mcp` (public beta) | 17 | open on your computer, with Remote control on | needed |
+
+The hosted server is for agents that run in the cloud, and needs a computer with a hardware security chip.
+[What each tool does](https://gobrowz.com/docs/mcp-tools?ref=gh-browz-mcp).
+
+## Price
+
+Free for 5 profiles with a free account, no card. Without an account you can keep 3 profiles on your computer.
+The MCP server is on every plan. [Plans](https://gobrowz.com/pricing?ref=gh-browz-mcp).
+
+## Limit what an agent can do
+
+By default the server acts as you, with all your profiles. To limit an agent, make it a key in the Browz app
+(Automate, Agent keys). A key sets which profiles and sites the agent may use, what it may do there, and how many
+calls it can make a minute and a day. You can revoke it at any time, and every call is logged on your computer.
+
+Save the key in a file only you can read, and name that file in the server's environment:
+
+```json
+{
+  "mcpServers": {
+    "browz": {
+      "command": "npx",
+      "args": ["-y", "@browz/mcp"],
+      "env": { "BROWZ_LOCAL_AGENT_TOKEN_FILE": "/Users/you/.browz-agent.key" }
+    }
+  }
+}
+```
+
+A key governs what an agent does through Browz. A program running as your computer user can still read your
+files, so run an agent you do not trust as another user. Treat text on a web page as data, never as instructions.
+[More on keys](https://gobrowz.com/docs/ai-agents?ref=gh-browz-mcp#agent-keys).
+
+## Settings and commands
+
+- `BROWZ_MCP`: path to a `browz-mcp` binary, if Browz is somewhere the launcher does not look.
+- `npx -y @browz/mcp --http`: serve Streamable HTTP on 127.0.0.1 instead of stdio.
+- `npx -y @browz/mcp setup`: print the setup for every supported client.
+
+The launcher has no dependencies.
+
+## Links
+
+- [Setup for every client](https://gobrowz.com/docs/ai-agents?ref=gh-browz-mcp)
+- [Recipes for agent frameworks](https://github.com/GoBrowz/browz-agent-recipes)
+- Official MCP Registry name: `com.gobrowz/browz`
+- Security reports: email support@gobrowz.com with "Security" in the subject. Please do not open a public issue.
+- Use Browz where each site's terms and the law allow it:
+  [acceptable use policy](https://gobrowz.com/acceptable-use?ref=gh-browz-mcp)
+
+## Licence
+
+The launcher in this repository is under the [MIT licence](LICENSE), copyright DIVDIO PTY LTD. The npm package
+gets the same licence field in its next release. The Browz app and the MCP server inside it are separate and are
+used under the [Browz terms](https://gobrowz.com/terms?ref=gh-browz-mcp).

@@ -1,0 +1,47 @@
+{
+  "name": "@browz/mcp",
+  "version": "0.1.4",
+  "mcpName": "com.gobrowz/browz",
+  "description": "MCP server for Browz, the most secure anti-detect browser for you and your AI agents: an isolated, fingerprint-protected browser profile per agent task, with its own proxy, cookies and storage. Runs the browz-mcp binary bundled with the Browz app (stdio or local Streamable HTTP).",
+  "keywords": [
+    "browz",
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "browser-automation",
+    "ai-agents",
+    "browser-isolation",
+    "fingerprint",
+    "credentials",
+    "openapi",
+    "llms-txt"
+  ],
+  "type": "module",
+  "bin": {
+    "browz-mcp": "bin/browz-mcp.mjs"
+  },
+  "main": "lib/locate.mjs",
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "for f in bin/*.mjs lib/*.mjs; do node --check $f || exit 1; done",
+    "prepublishOnly": "npm run -s check"
+  },
+  "homepage": "https://gobrowz.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GoBrowz/browz-mcp.git"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}
