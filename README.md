@@ -116,9 +116,10 @@ Yes, with a key: see [Limit what an agent can do](#limit-what-an-agent-can-do).
 
 ### What do separate profiles not hide?
 
-By default, profiles on one computer report that computer's real processor, memory, screen and graphics. Each profile has its
-own stable canvas text rendering, but it is not a different device. Without a proxy, all profiles share your IP address. Your
-behaviour and account details can also connect accounts. Use separate accounts only where a site allows them.
+Mostly the computer itself. By default on a Mac, every profile reports the Mac's real processor, memory, screen and graphics,
+and differs in how it draws canvas text. On Windows and Linux, each profile keeps its own processor count, memory and screen
+size, while the canvas, the graphics drawing, audio and fonts are the computer's own. Without a proxy, all profiles share your
+IP address. Your behaviour and account details can also connect accounts. Use separate accounts only where a site allows them.
 
 ## What needs the Browz app open
 
