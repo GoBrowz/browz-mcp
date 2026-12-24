@@ -4,7 +4,7 @@
 sign-ins, and keys that limit each agent to chosen profiles.**
 
 Your agent picks a profile, goes out through that profile's proxy, and is still signed in for as long as the site keeps the
-session. Browz runs on your own Mac or Windows PC (Linux: see the known problem [below](#install)), and any MCP client can
+session. Browz runs on your own Mac, Windows or Linux computer (Linux: see [below](#install)), and any MCP client can
 use it; setup for Claude Code, Claude Desktop, Cursor, Codex and Cline is below. `@browz/mcp` finds the MCP server inside the
 [Browz](https://gobrowz.com/?ref=gh-browz-mcp) app and starts it. It has 39 tools: open pages, read them, click, type,
 take screenshots and manage profiles.
@@ -67,15 +67,18 @@ you: [`llms-install.md`](llms-install.md) has the steps for an AI agent.
 { "mcpServers": { "browz": { "command": "npx", "args": ["-y", "@browz/mcp"] } } }
 ```
 
-**On Linux**, the app is one AppImage file, so copy the server out of it first, and again after an update:
+**On Linux** (64-bit x86-64: Ubuntu 24.04, Debian 13 or another distribution of the same age), the app is one
+AppImage file. Open it once before you use the tools:
 
 ```sh
-./Browz-*.AppImage --appimage-extract usr/lib/Browz/browz-mcp
-install -D squashfs-root/usr/lib/Browz/browz-mcp ~/.local/lib/browz/browz-mcp
+chmod +x Browz-*.AppImage
+./Browz-*.AppImage
 ```
 
-Known problem: on Ubuntu 23.10 or later, the Browz app may open but not start its agent, and then the tools
-cannot run. A fix is in progress.
+On Ubuntu 23.10 or later, Browz first says "Ubuntu needs your permission": click **Allow** and enter your password, once.
+Browz then puts its MCP server where the launcher finds it, so there is nothing to copy. This needs Browz 0.1.13 or
+later. Browz 0.1.12 for Linux does not offer that version in the app, so
+[download it](https://gobrowz.com/download?ref=gh-browz-mcp) once.
 
 ## Your first tool call
 

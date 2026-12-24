@@ -7,7 +7,7 @@ inside the Browz desktop app. You add one entry to the user's MCP settings. No A
 
 - `node --version` prints 18 or later.
 - The Browz app is installed. On a Mac it is `/Applications/Browz.app` (or `~/Applications/Browz.app`); on Windows
-  `%LOCALAPPDATA%\Browz`. If it is missing, ask the user to install it from https://gobrowz.com/download?ref=gh-browz-mcp
+  `%LOCALAPPDATA%\Browz`; on Linux it is one AppImage file, wherever the user keeps it. If it is missing, ask the user to install it from https://gobrowz.com/download?ref=gh-browz-mcp
   and open it. You can still do step 2.
 
 ## 2. Add the server
@@ -46,4 +46,5 @@ npx -y @modelcontextprotocol/inspector --cli npx -y @browz/mcp --method tools/li
 ```
 
 - "no Browz agent is reachable": the Browz app is not open. Ask the user to open it, then try again.
-- On Linux, copy the server out of the AppImage first: see [README.md](README.md#install).
+- On Linux, "the Browz app was not found": Browz 0.1.13 or later must have been opened once, and on Ubuntu 23.10 or later the user
+  must have clicked Allow in its window. See [README.md](README.md#install).
