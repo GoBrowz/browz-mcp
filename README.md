@@ -162,9 +162,9 @@ By default the server acts as you, with all your profiles. To limit an agent, ma
 (Automate, Agent keys). A key sets which profiles the agent may use, what it may do in them, and how many calls it can make a
 minute and a day. You can revoke it at any time, and every call is logged on your computer.
 
-A key can also hold a list of sites. Browz then refuses to open any other address the agent asks for. The list does not stop a
-clicked link or a redirect from loading another site; when that happens, Browz hides the page from the agent until it goes back to an
-allowed one. So do not rely on the list to keep a request from ever reaching another site.
+A key can also hold a list of sites. Browz then refuses to open any other site, and from Browz 0.1.14 that includes a clicked link, a
+form or a redirect that leads there. (Earlier versions let those through and only hide the page from the agent afterwards.) Images,
+scripts and frames inside an allowed page can still reach other sites, so do not rely on the list to keep every request away from them.
 
 You can also make one with a command. On a Mac, with Browz open:
 

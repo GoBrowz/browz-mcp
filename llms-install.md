@@ -45,6 +45,6 @@ If the tools are not there yet, this shows that the server starts and lists its 
 npx -y @modelcontextprotocol/inspector --cli npx -y @browz/mcp --method tools/list
 ```
 
-- "no Browz agent is reachable": the Browz app is not open. Ask the user to open it, then try again.
+- "Browz is not open" (0.1.13 and earlier: "no Browz agent is reachable"): the Browz app is not open. Ask the user to open it, then try again.
 - On Linux, "the Browz app was not found": Browz 0.1.13 or later must have been opened once, and on Ubuntu 23.10 or later the user
   must have clicked Allow in its window. See [README.md](README.md#install).
