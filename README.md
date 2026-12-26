@@ -71,11 +71,12 @@ you: [`llms-install.md`](llms-install.md) has the steps for an AI agent.
 AppImage file. Open it once before you use the tools:
 
 ```sh
-chmod +x Browz-*.AppImage
-./Browz-*.AppImage
+chmod +x ~/Downloads/Browz-*.AppImage
+~/Downloads/Browz-*.AppImage
 ```
 
 On Ubuntu 23.10 or later, Browz first says "Ubuntu needs your permission": click **Allow** and enter your password, once.
+Until you do, this launcher says that it cannot find Browz.
 Browz then puts its MCP server where the launcher finds it, so there is nothing to copy. This needs Browz 0.1.13 or
 later. Browz 0.1.12 for Linux does not offer that version in the app, so
 [download it](https://gobrowz.com/download?ref=gh-browz-mcp) once.
